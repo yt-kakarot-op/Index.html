@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini-Style AI Interface</title>
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --chat-bg: #ffffff;
+            --primary-blue: #1a73e8;
+            --ai-bubble: #f1f3f4;
+            --user-bubble: #e8f0fe;
+            --text-color: #3c4043;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chat-window {
+            width: 100%;
+            max-width: 500px;
+            height: 80vh;
+            background: var(--chat-bg);
+            display: flex;
+            flex-direction: column;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 20px;
+            background: var(--primary-blue);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        #chat-log {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        .ai-msg {
+            align-self: flex-start;
+            background-color: var(--ai-bubble);
+            color: var(--text-color);
+            border-bottom-left-radius: 4px;
+        }
+
+        .user-msg {
+            align-self: flex-end;
+            background-color: var(--user-bubble);
+            color: #185abc;
+            border-bottom-right-radius: 4px;
+        }
+
+        .input-container {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 24px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary-blue);
+        }
+
+        button {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 24px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        button:hover {
+            background-color: #1557b0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-window">
+    <div class="chat-header">AI Assistant</div>
+    <div id="chat-log">
+        <div class="message ai-msg">Hello! I'm your HTML-based assistant. Type something below to chat!</div>
+    </div>
+    <div class="input-container">
+        <input type="text" id="user-input" placeholder="Ask me anything..." autocomplete="off">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+    const chatLog = document.getElementById('chat-log');
+    const userInput = document.getElementById('user-input');
+
+    // Allow pressing "Enter" to send
+    userInput.addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+    });
+
+    function sendMessage() {
+        const text = userInput.value.trim();
+        if (text === "") return;
+
+        // 1. Add User Message
+        appendMessage(text, 'user-msg');
+        userInput.value = "";
+
+        // 2. Fake "AI" Response (Simulation)
+        setTimeout(() => {
+            const responses = [
+                "That's a great question!",
+                "I'm processing that information right now.",
+                "Can you tell me more about that?",
+                "I'm a simple HTML assistant, but I'm learning!",
+                "Code is poetry, don't you think?"
+            ];
+            const randomReply = responses[Math.floor(Math.random() * responses.length)];
+            appendMessage(randomReply, 'ai-msg');
+        }, 800);
+    }
+
+    function appendMessage(text, className) {
+        const msgDiv = document.createElement('div');
+        msgDiv.classList.add('message', className);
+        msgDiv.innerText = text;
+        chatLog.appendChild(msgDiv);
+        
+        // Auto-scroll to bottom
+        chatLog.scrollTop = chatLog.scrollHeight;
+    }
+</script>
+
+</body>
+</html>
